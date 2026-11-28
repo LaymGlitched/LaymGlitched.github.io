@@ -5,1310 +5,614 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Laym — Game Developer &amp; Programmer</title>
   <meta name="description" content="Portfolio of Laym (LaymGlitched) — Independent game developer, programmer, and modder specializing in Unity, C#, multiplayer systems, and game mechanics." />
-  
-  <!-- Modern Clean Typography: Plus Jakarta Sans & Inter -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:            #0c0c10;
-      --surface:       #13131a;
-      --surface-card:  rgba(20, 20, 28, 0.72);
-      --surface-card-hover: rgba(28, 28, 40, 0.85);
-      --border:        rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(255, 94, 54, 0.35);
-      
-      /* Red-Orange / Warm Flame Color Palette */
-      --accent:        #ff5e36;
-      --accent-hover:  #ff7854;
-      --accent-warm:   #f97316;
-      --accent-amber:  #fb923c;
-      --accent-glow:   rgba(255, 94, 54, 0.22);
-      --accent-subtle: rgba(255, 94, 54, 0.08);
-      
-      --text:          #f3f4f6;
-      --text-dim:      #d1d5db;
-      --muted:         #9ca3af;
-      --muted-dark:    #6b7280;
-      
-      --font-hd:       'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-bd:       'Inter', system-ui, -apple-system, sans-serif;
-      --font-code:     'JetBrains Mono', monospace;
-      
-      --ease:          cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-bd);
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* SUBTLE GRID BACKGROUND (Retained & Tuned to Warm Amber/Red-Orange) */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 110, 60, 0.032) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 110, 60, 0.032) 1px, transparent 1px);
-      background-size: 48px 48px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* SUBTLE NOISE / AMBIENT TEXTURE */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0, 0, 0, 0.02) 2px,
-        rgba(0, 0, 0, 0.02) 4px
-      );
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* WARM EMBER GLOWS */
-    .glow-tr {
-      position: fixed;
-      top: -180px; right: -160px;
-      width: 540px; height: 540px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 94, 54, 0.16) 0%, rgba(249, 115, 22, 0.04) 50%, transparent 70%);
-      filter: blur(60px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .glow-bl {
-      position: fixed;
-      bottom: -160px; left: -160px;
-      width: 480px; height: 480px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(251, 146, 60, 0.12) 0%, rgba(255, 94, 54, 0.03) 50%, transparent 70%);
-      filter: blur(60px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* NAVBAR */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2.5rem;
-      height: 68px;
-      background: rgba(12, 12, 16, 0.82);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      transition: border-color 0.2s;
-    }
-
-    .nav-logo {
-      font-family: var(--font-hd);
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: #fff;
-      cursor: pointer;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-    .nav-logo span { color: var(--accent); }
-    .nav-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      animation: pulse 2.6s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
-    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
-    .nav-links a {
-      font-family: var(--font-hd);
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      text-decoration: none;
-      cursor: pointer;
-      transition: color 0.2s;
-      position: relative;
-      padding: 0.35rem 0;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 2px;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-      transition: width 0.25s var(--ease);
-      border-radius: 2px;
-    }
-    .nav-links a:hover, .nav-links a.active { color: #fff; }
-    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-
-    /* PAGES */
-    .page {
-      display: none;
-      min-height: 100vh;
-      padding-top: 68px;
-      position: relative;
-      z-index: 1;
-    }
-    .page.active {
-      display: block;
-      animation: fadeUp 0.32s var(--ease);
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* COMMON PAGE HEADERS */
-    .page-wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 4.5rem 2rem 6rem;
-    }
-    .page-eyebrow {
-      font-family: var(--font-hd);
-      color: var(--accent);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-    .page-eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 20px; height: 2px;
-      background: var(--accent);
-      border-radius: 2px;
-      box-shadow: 0 0 8px var(--accent);
-    }
-    .page-heading {
-      font-family: var(--font-hd);
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      margin-bottom: 0.9rem;
-    }
-    .page-heading span { color: var(--accent); }
-    .page-lead {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 680px;
-      line-height: 1.75;
-      margin-bottom: 2.8rem;
-    }
-
-    /* BUTTONS */
-    .btn {
-      font-family: var(--font-hd);
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      text-decoration: none;
-      padding: 0.75rem 1.65rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.22s var(--ease);
-      border: 1px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #0c0c10;
-      font-weight: 700;
-      box-shadow: 0 4px 18px rgba(255, 94, 54, 0.32);
-    }
-    .btn-primary:hover {
-      background: #ff7854;
-      box-shadow: 0 6px 26px rgba(255, 94, 54, 0.45);
-      transform: translateY(-2px);
-    }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-    .btn-github {
-      background: rgba(255, 94, 54, 0.08);
-      color: var(--text);
-      border: 1px solid rgba(255, 94, 54, 0.25);
-    }
-    .btn-github:hover {
-      background: rgba(255, 94, 54, 0.16);
-      border-color: var(--accent);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-
-    /* ══════════════════════════════════════════
-       HERO (HOME)
-       ══════════════════════════════════════════ */
-    .hero {
-      min-height: calc(100vh - 68px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 5rem 1.5rem 7rem;
-      position: relative;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-hd);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-warm);
-      border: 1px solid rgba(255, 94, 54, 0.25);
-      background: rgba(255, 94, 54, 0.06);
-      padding: 0.4rem 1.1rem;
-      border-radius: 100px;
-      margin-bottom: 2.2rem;
-    }
-    .hero-badge .badge-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-    }
-    .hero-name {
-      font-family: var(--font-hd);
-      font-size: clamp(3.8rem, 11vw, 7.8rem);
-      font-weight: 800;
-      line-height: 0.98;
-      color: #ffffff;
-      letter-spacing: -0.04em;
-      margin-bottom: 1.2rem;
-    }
-    .hero-handle {
-      font-family: var(--font-code);
-      font-size: clamp(0.9rem, 2vw, 1.1rem);
-      color: var(--muted);
-      margin-bottom: 2rem;
-      letter-spacing: -0.01em;
-    }
-    .hero-desc {
-      max-width: 580px;
-      color: var(--text-dim);
-      font-size: 1.05rem;
-      line-height: 1.8;
-      margin-bottom: 2.8rem;
-    }
-    .hero-btns {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 4.5rem;
-    }
-
-    .hero-highlights {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      max-width: 820px;
-      width: 100%;
-    }
-    @media (max-width: 720px) {
-      .hero-highlights { grid-template-columns: 1fr; }
-    }
-    .highlight-card {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.35rem 1.5rem;
-      text-align: left;
-      backdrop-filter: blur(12px);
-      transition: all 0.22s var(--ease);
-    }
-    .highlight-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    }
-    .highlight-label {
-      font-family: var(--font-hd);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.35rem;
-    }
-    .highlight-title {
-      font-family: var(--font-hd);
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.25rem;
-    }
-    .highlight-desc {
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* ══════════════════════════════════════════
-       PROJECTS PAGE
-       ══════════════════════════════════════════ */
-    .github-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      background: linear-gradient(135deg, rgba(255, 94, 54, 0.1) 0%, rgba(20, 20, 28, 0.8) 100%);
-      border: 1px solid var(--border-accent);
-      border-radius: 14px;
-      padding: 1.5rem 1.8rem;
-      margin-bottom: 2.4rem;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.25s var(--ease);
-    }
-    .github-banner:hover {
-      border-color: var(--accent);
-      box-shadow: 0 8px 30px rgba(255, 94, 54, 0.16);
-      transform: translateY(-2px);
-    }
-    .gh-info { display: flex; align-items: center; gap: 1.2rem; }
-    .gh-icon {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      background: rgba(255, 94, 54, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--accent);
-    }
-    .gh-icon svg { width: 24px; height: 24px; fill: currentColor; }
-    .gh-title {
-      font-family: var(--font-hd);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.2rem;
-    }
-    .gh-desc { font-size: 0.84rem; color: var(--muted); }
-    .gh-action {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-hd);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    /* Filter tabs */
-    .filter-bar {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      font-family: var(--font-hd);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.5rem 1.1rem;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.2s var(--ease);
-    }
-    .filter-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .filter-btn.active {
-      background: var(--accent);
-      color: #0c0c10;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 1.4rem;
-    }
-    @media (max-width: 480px) {
-      .projects-grid { grid-template-columns: 1fr; }
-    }
-
-    .project-card {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.8rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      backdrop-filter: blur(14px);
-      transition: all 0.25s var(--ease);
-      position: relative;
-      overflow: hidden;
-    }
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0;
-      transition: opacity 0.25s;
-    }
-    .project-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-    .project-card:hover::before { opacity: 1; }
-
-    .project-top { margin-bottom: 1.1rem; }
-    .project-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.8rem;
-      flex-wrap: wrap;
-    }
-    .project-badge {
-      font-family: var(--font-hd);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-    }
-    .badge-game {
-      background: rgba(255, 94, 54, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(255, 94, 54, 0.25);
-    }
-    .badge-mod {
-      background: rgba(249, 115, 22, 0.12);
-      color: var(--accent-warm);
-      border: 1px solid rgba(249, 115, 22, 0.25);
-    }
-    .badge-dev {
-      background: rgba(234, 88, 12, 0.15);
-      color: #fb923c;
-      border: 1px solid rgba(234, 88, 12, 0.3);
-    }
-    .project-year {
-      font-family: var(--font-code);
-      font-size: 0.75rem;
-      color: var(--muted-dark);
-      font-weight: 500;
-    }
-
-    .project-title {
-      font-family: var(--font-hd);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.65rem;
-      letter-spacing: -0.01em;
-    }
-    .project-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 1.4rem;
-    }
-
-    .project-links {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-top: auto;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .project-link-btn {
-      font-family: var(--font-hd);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-dim);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.4rem 0.85rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: all 0.2s var(--ease);
-    }
-    .project-link-btn:hover {
-      background: rgba(255, 94, 54, 0.12);
-      border-color: var(--border-accent);
-      color: #fff;
-    }
-    .project-link-btn.primary-link {
-      background: rgba(255, 94, 54, 0.1);
-      border-color: rgba(255, 94, 54, 0.25);
-      color: var(--accent);
-    }
-    .project-link-btn.primary-link:hover {
-      background: var(--accent);
-      color: #0c0c10;
-      border-color: var(--accent);
-    }
-
-    /* ══════════════════════════════════════════
-       ABOUT PAGE
-       ══════════════════════════════════════════ */
-    .about-story {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.4rem 2.8rem;
-      margin-bottom: 2.8rem;
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(14px);
-    }
-    .about-story::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px; height: 100%;
-      background: linear-gradient(to bottom, var(--accent), var(--accent-warm));
-    }
-    .about-story p {
-      font-size: 0.98rem;
-      color: var(--text-dim);
-      line-height: 1.85;
-    }
-    .about-story p + p { margin-top: 1.25rem; }
-
-    .section-subtitle {
-      font-family: var(--font-hd);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 1.4rem;
-      letter-spacing: -0.01em;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.4rem;
-      margin-bottom: 2.8rem;
-    }
-    @media (max-width: 640px) {
-      .skills-grid { grid-template-columns: 1fr; }
-    }
-
-    .skill-card {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.8rem;
-      backdrop-filter: blur(14px);
-      transition: all 0.22s var(--ease);
-    }
-    .skill-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-    .skill-icon {
-      font-size: 1.4rem;
-      margin-bottom: 0.85rem;
-      display: inline-block;
-    }
-    .skill-card h3 {
-      font-family: var(--font-hd);
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.5rem;
-    }
-    .skill-card p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .studio-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      background: linear-gradient(135deg, rgba(255, 94, 54, 0.08) 0%, rgba(20, 20, 28, 0.7) 100%);
-      border: 1px solid var(--border-accent);
-      border-radius: 14px;
-      padding: 1.8rem 2.2rem;
-      text-decoration: none;
-      transition: all 0.25s var(--ease);
-      flex-wrap: wrap;
-    }
-    .studio-card:hover {
-      background: linear-gradient(135deg, rgba(255, 94, 54, 0.14) 0%, rgba(24, 24, 34, 0.85) 100%);
-      border-color: var(--accent);
-      box-shadow: 0 8px 30px rgba(255, 94, 54, 0.16);
-      transform: translateY(-2px);
-    }
-    .sc-title {
-      font-family: var(--font-hd);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .sc-desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 0.3rem;
-      max-width: 540px;
-      line-height: 1.6;
-    }
-    .sc-arrow {
-      font-size: 1.3rem;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* ══════════════════════════════════════════
-       CONTACT PAGE
-       ══════════════════════════════════════════ */
-    .contact-wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 4.5rem 2rem 6rem;
-    }
-    .contact-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      margin-bottom: 2.4rem;
-    }
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 1.4rem;
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem 1.6rem;
-      text-decoration: none;
-      color: var(--text);
-      backdrop-filter: blur(12px);
-      transition: all 0.2s var(--ease);
-    }
-    .contact-item:hover {
-      border-color: var(--border-accent);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-      transform: translateX(4px);
-    }
-    .ci-marker {
-      width: 4px;
-      align-self: stretch;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-    .ci-marker.yt  { background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
-    .ci-marker.dc  { background: #6366f1; box-shadow: 0 0 8px rgba(99, 102, 241, 0.5); }
-    .ci-marker.em  { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-    .ci-marker.gh  { background: #f97316; box-shadow: 0 0 8px rgba(249, 115, 22, 0.5); }
-    .ci-marker.ws  { background: #fb923c; box-shadow: 0 0 8px rgba(251, 146, 60, 0.5); }
-
-    .ci-info { flex: 1; min-width: 0; }
-    .ci-label {
-      font-family: var(--font-hd);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .ci-val {
-      font-family: var(--font-hd);
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: #fff;
-      margin-top: 0.2rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .ci-arrow {
-      color: var(--muted);
-      font-size: 1rem;
-      transition: color 0.2s, transform 0.2s;
-      flex-shrink: 0;
-    }
-    .contact-item:hover .ci-arrow {
-      color: var(--accent);
-      transform: translateX(3px);
-    }
-
-    .contact-note {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.6rem 2rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.8;
-      text-align: center;
-      backdrop-filter: blur(12px);
-    }
-    .contact-note strong { color: #fff; font-weight: 600; }
-
-    /* FOOTER */
-    footer {
-      position: relative;
-      z-index: 1;
-      border-top: 1px solid var(--border);
-      padding: 1.6rem 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.84rem;
-      color: var(--muted);
-      background: rgba(12, 12, 16, 0.6);
-      backdrop-filter: blur(10px);
-    }
-    footer .ft-brand {
-      font-family: var(--font-hd);
-      color: var(--accent);
-      font-weight: 700;
-    }
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    footer a:hover { color: var(--accent); }
-
-    @media (max-width: 600px) {
-      nav { padding: 0 1.25rem; }
-      .nav-links { gap: 1.2rem; }
-      .about-story { padding: 1.8rem 1.6rem; }
-      footer { padding: 1.4rem 1.25rem; flex-direction: column; text-align: center; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Ambient Glow Effects (Warm Amber/Red-Orange) -->
-  <div class="glow-tr"></div>
-  <div class="glow-bl"></div>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-logo" data-route="home" href="#home">Laym<span>Glitched</span></a>
+      <ul class="nav-links">
+        <li><a class="active" data-route="home" id="nav-home" href="#home"><span class="nav-key">1</span>Home</a></li>
+        <li><a data-route="projects" id="nav-projects" href="#projects"><span class="nav-key">2</span>Projects</a></li>
+        <li><a data-route="about" id="nav-about" href="#about"><span class="nav-key">3</span>About</a></li>
+        <li><a data-route="contact" id="nav-contact" href="#contact"><span class="nav-key">4</span>Contact</a></li>
+      </ul>
+    </nav>
+    <div class="route-bar" id="route-bar" aria-hidden="true"></div>
+  </header>
 
-  <!-- NAVIGATION -->
-  <nav>
-    <a class="nav-logo" onclick="navigateTo('home')" href="#home">
-      <div class="nav-dot"></div>
-      Laym<span>Glitched</span>
-    </a>
-    <ul class="nav-links">
-      <li><a onclick="navigateTo('home')" class="active" id="nav-home" href="#home">Home</a></li>
-      <li><a onclick="navigateTo('projects')" id="nav-projects" href="#projects">Projects</a></li>
-      <li><a onclick="navigateTo('about')" id="nav-about" href="#about">About</a></li>
-      <li><a onclick="navigateTo('contact')" id="nav-contact" href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+  <main>
+    <!-- ══════════════════════════════════════════
+         PAGE: HOME
+         ══════════════════════════════════════════ -->
+    <section class="page active" id="page-home" aria-label="Home">
+      <div class="page-wrap">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="hero-rule anim-rule" aria-hidden="true"></div>
+            <h1 class="hero-name anim-clip" style="--stagger: 1;">LAYM</h1>
+            <p class="hero-handle anim-snap" style="--stagger: 2;">
+              <span class="prompt-sigil" aria-hidden="true">&gt;</span>
+              <span class="decode-text" data-text="laymglitched">laymglitched</span>
+            </p>
+            <p class="hero-desc anim-snap" style="--stagger: 3;">
+              Independent game developer, programmer, and modder. Building interactive experiences, multiplayer networking, and custom gameplay systems in Unity and C#.
+            </p>
+            <div class="hero-btns anim-snap" style="--stagger: 4;">
+              <a class="btn btn-primary" data-route="projects" href="#projects">View Projects →</a>
+              <a class="btn btn-ghost" data-route="about" href="#about">About Me</a>
+              <a class="btn btn-github" href="https://github.com/LaymGlitched" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
 
-  <!-- ══════════════════════════════════════════
-       PAGE: HOME
-       ══════════════════════════════════════════ -->
-  <main class="page active" id="page-home">
-    <section class="hero">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        Game Developer &amp; Programmer
-      </div>
-      
-      <h1 class="hero-name">LAYM</h1>
-      <p class="hero-handle">// LaymGlitched</p>
-      
-      <p class="hero-desc">
-        Independent game developer, programmer, and modder. Passionate about building interactive experiences, multiplayer networking, and custom gameplay systems in Unity and C#.
-      </p>
-      
-      <div class="hero-btns">
-        <a class="btn btn-primary" onclick="navigateTo('projects')" href="#projects">View Projects →</a>
-        <a class="btn btn-ghost" onclick="navigateTo('about')" href="#about">About Me</a>
-        <a class="btn btn-github" href="https://github.com/LaymGlitched" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          GitHub
-        </a>
-      </div>
+          <aside class="manifest-panel anim-snap" style="--stagger: 3;" aria-label="Highlights and current focus">
+            <div class="manifest-bar">
+              <span class="manifest-filename">OVERVIEW</span>
+              <span class="manifest-lang">UNITY &middot; C#</span>
+            </div>
 
-      <!-- Quick Feature Cards -->
-      <div class="hero-highlights">
-        <div class="highlight-card">
-          <div class="highlight-label">Current Focus</div>
-          <div class="highlight-title">CUBE &amp; Reiteki</div>
-          <p class="highlight-desc">Developing physics-driven asymmetrical multiplayer and stylized procedural fantasy games.</p>
+            <div class="hero-ledger">
+              <a class="ledger-item" data-route="projects" href="#projects">
+                <div class="ledger-meta">
+                  <span class="ledger-index">01</span>
+                  <span class="ledger-tag tag-dev">In Development</span>
+                </div>
+                <div class="ledger-head">
+                  <h2 class="ledger-title">CUBE</h2>
+                  <span class="ledger-arrow" aria-hidden="true">→</span>
+                </div>
+                <p class="ledger-desc">Developing a physics-driven asymmetrical online multiplayer game, focused on gameplay systems, simulation, and netcode.</p>
+              </a>
+
+              <a class="ledger-item" data-route="projects" href="#projects">
+                <div class="ledger-meta">
+                  <span class="ledger-index">02</span>
+                  <span class="ledger-tag tag-game">Published</span>
+                </div>
+                <div class="ledger-head">
+                  <h2 class="ledger-title">Steam Releases</h2>
+                  <span class="ledger-arrow" aria-hidden="true">→</span>
+                </div>
+                <p class="ledger-desc">Self-published titles including <em>LocoMotion</em> and story-driven horror game <em>The Expedition</em>.</p>
+              </a>
+
+              <a class="ledger-item" data-route="projects" href="#projects">
+                <div class="ledger-meta">
+                  <span class="ledger-index">03</span>
+                  <span class="ledger-tag tag-mod">Modding &amp; Netcode</span>
+                </div>
+                <div class="ledger-head">
+                  <h2 class="ledger-title">Multiplayer Systems</h2>
+                  <span class="ledger-arrow" aria-hidden="true">→</span>
+                </div>
+                <p class="ledger-desc">Co-developer of multiplayer mods and custom gameplay frameworks for <em>Get To Work</em> and <em>Firewatch</em>.</p>
+              </a>
+            </div>
+          </aside>
         </div>
-        <div class="highlight-card">
-          <div class="highlight-label">Published Work</div>
-          <div class="highlight-title">Steam &amp; Releases</div>
-          <p class="highlight-desc">Self-published titles including <em>LocoMotion</em> and story-driven horror game <em>The Expedition</em>.</p>
+
+        <div class="spec-strip anim-snap" style="--stagger: 5;" aria-label="Technical specifications">
+          <div class="spec-cell">
+            <div class="spec-key">ENGINE</div>
+            <div class="spec-val">Unity / C#</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-key">SPECIALTY</div>
+            <div class="spec-val">Netcode &amp; Systems</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-key">SHIPPED</div>
+            <div class="spec-val">2 Steam &middot; 5 Mods</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-key">COLLECTIVE</div>
+            <div class="spec-val">NanoPaw Studios</div>
+          </div>
         </div>
-        <div class="highlight-card">
-          <div class="highlight-label">Modding &amp; Netcode</div>
-          <div class="highlight-title">Multiplayer Systems</div>
-          <p class="highlight-desc">Co-developer of popular multiplayer mods and custom gameplay frameworks for <em>Get To Work</em> and <em>Firewatch</em>.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE: PROJECTS
+         ══════════════════════════════════════════ -->
+    <section class="page" id="page-projects" aria-label="Projects">
+      <div class="page-wrap">
+        <div class="projects-header">
+          <div>
+            <div class="page-eyebrow anim-snap" style="--stagger: 0;">
+              <span class="eyebrow-rule anim-rule" aria-hidden="true"></span>
+              <span class="decode-text" data-text="Portfolio &amp; Showcase">Portfolio &amp; Showcase</span>
+            </div>
+            <h1 class="page-heading anim-clip" style="--stagger: 1;">Featured <span>Projects</span></h1>
+            <p class="page-lead anim-snap" style="--stagger: 2;">
+              A collection of independent games, virtual reality experiments, multiplayer modifications, and custom engine tooling I have designed and engineered.
+            </p>
+          </div>
+
+          <a class="github-banner anim-snap" style="--stagger: 3;" href="https://github.com/LaymGlitched" target="_blank" rel="noopener">
+            <div class="gh-info">
+              <div class="gh-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="gh-title">github.com/LaymGlitched</div>
+                <div class="gh-desc">Open-source repos, mods, and tooling</div>
+              </div>
+            </div>
+            <div class="gh-action">View GitHub ↗</div>
+          </a>
+        </div>
+
+        <div class="filter-bar anim-snap" style="--stagger: 4;" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" onclick="filterProjects('all', this)">All (9)</button>
+          <button type="button" class="filter-btn" onclick="filterProjects('game', this)">Games (4)</button>
+          <button type="button" class="filter-btn" onclick="filterProjects('mod', this)">Mods &amp; Netcode (5)</button>
+          <button type="button" class="filter-btn" onclick="filterProjects('dev', this)">In Development (1)</button>
+        </div>
+
+        <div class="projects-grid" id="projects-container">
+          <!-- 1. CUBE -->
+          <article class="project-card anim-snap" style="--stagger: 4;" data-category="game dev">
+            <div class="project-top">
+              <div class="project-meta">
+                <div class="project-meta-left">
+                  <span class="project-index">#01</span>
+                  <span class="project-badge badge-dev">In Development</span>
+                </div>
+                <span class="project-year">2026</span>
+              </div>
+              <h2 class="project-title">CUBE</h2>
+              <p class="project-desc">
+                Currently developing a physics-based asymmetrical online multiplayer game, focusing on gameplay systems, multiplayer networking, physics simulation, and project management.
+              </p>
+            </div>
+            <div class="project-links">
+              <a class="project-link-btn primary-link" href="https://nanopaw-studios.github.io/projects.html#cube" target="_blank" rel="noopener">Learn More (NanoPaw) ↗</a>
+            </div>
+          </article>
+
+          <!-- 2. Get To Work Reworked Multiplayer -->
+          <article class="project-card anim-snap" style="--stagger: 5;" data-category="mod">
+            <div class="project-top">
+              <div class="project-meta">
+                <div class="project-meta-left">
+                  <span class="project-index">#02</span>
+                  <span class="project-badge badge-mod">Mod &bull; Remaster</span>
+                </div>
+                <span class="project-year">2026</span>
+              </div>
+              <h2 class="project-title">Get To Work Reworked Multiplayer</h2>
+              <p class="project-desc">
+                Co-developed a complete remaster of the original multiplayer mod with improved networking, additional features, and expanded gameplay functionality.
+              </p>
+            </div>
+            <div class="project-links">
+              <a class="project-link-btn primary-link" href="https://www.nexusmods.com/gettowork/mods/16" target="_blank" rel="noopener">Nexus Mods ↗</a>
+              <a class="project-link-btn" href="https://github.com/Nanopaw-Studios/G2WMPREFRESHED" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <!-- 3. Get To Work Multiplayer -->
+          <article class="project-card anim-snap" style="--stagger: 6;" data-category="mod">
+            <div class="project-top">
+              <div class="project-meta">
+                <div class="project-meta-left">
+                  <span class="project-index">#03</span>
+                  <span class="project-badge badge-mod">Mod &bull; Multiplayer</span>
+                </div>
+                <span class="project-year">2025</span>
+              </div>
+              <h2 class="project-title">Get To Work Multiplayer</h2>
+              <p class="project-desc">
+                Co-developed a multiplayer modification for Get To Work, implementing networking features, synchronization systems, and cooperative multiplayer gameplay.
+              </p>
+            </div>
+            <div class="project-links">
+              <a class="project-link-btn primary-link" href="https://www.nexusmods.com/gettowork/mods/6" target="_blank" rel="noopener">Nexus Mods ↗</a>
+              <a class="project-link-btn" href="https://github.com/Nanopaw-Studios/Get-To-Multiplayer" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </article>
+
+          <!-- 4. The Expedition -->
+          <article class="project-card anim-snap" style="--stagger: 7;" data-category="game">
+            <div class="project-top">
+              <div class="project-meta">
+                <div class="project-meta-left">
+                  <span class="project-index">#04</span>
+                  <span class="project-badge badge-game">Video Game</span>
+                </div>
+                <span class="project-year">2024</span>
+              </div>
+              <h2 class="project-title">The Expedition</h2>
+              <p class="project-desc">
+                Created a story-driven horror game featuring multiple endings, atmospheric environmental storytelling, and custom gameplay mechanics.
+              </p>
+            </div>
+            <div class="project-links">
+              <a class="project-link-btn primary-link" href="https://store.steampowered.com/app/3621410/The_Expedition/" target="_blank" rel="noopener">Steam Page ↗</a>
+            </div>
+          </article>
+
+          <!-- 5. Firewatch Multiplayer -->
+          <article class="project-card anim-snap" style="--stagger: 8;" data-category="mod">
+            <div class="project-top">
+              <div class="project-meta">
+                <div class="project-meta-left">
+                  <span class="project-index">#05</span>
+                  <span class="project-badge badge-mod">Mod &bull; Co-op</span>
+                </div>
+                <span class="project-year">2024</span>
+              </div>
+              <h2 class="project-title">Firewatch Multiplayer</h2>
+              <p class="project-desc">
+                Co-developed a multiplayer modification for Firewatch, implementing custom networking systems and seamless cooperative gameplay functionality.
+              </p>
+            </div>
+            <div class="project-links">
+              <a class="project-link-btn primary-link" href="https://www.nexusmods.com/firewatch/mods/4" target="_blank" rel="noopener">Nexus Mods ↗</a>
+            </div>
+          </article>
+
+          <!-- 6. Silverback -->
+          <article class="project-card anim-snap" style="--stagger: 8;" data-category="game">
+            <div class="project-top">
+              <div class="project-meta">
+                <div class="project-meta-left">
+                  <span class="project-index">#06</span>
+                  <span class="project-badge badge-game">VR Game</span>
+                </div>
+                <span class="project-year">2024</span>
+              </div>
+              <h2 class="project-title">Silverback</h2>
+              <p class="project-desc">
+                Developed a virtual reality game, gaining extensive experience with VR interaction systems, spatial player controls, and immersive gameplay design.
+              </p>
+            </div>
+            <div class="project-links">
+              <span class="project-tag">Virtual Reality &middot; Unity</span>
+            </div>
+          </article>
+
+          <!-- 7. Get To Work Custom Maps -->
+          <article class="project-card anim-snap" style="--stagger: 8;" data-category="mod">
+            <div class="project-top">
+              <div class="project-meta">
+                <div class="project-meta-left">
+                  <span class="project-index">#07</span>
+                  <span class="project-badge badge-mod">Mod &bull; Tooling</span>
+                </div>
+                <span class="project-year">2024</span>
+              </div>
+              <h2 class="project-title">Get To Work Custom Maps</h2>
+              <p class="project-desc">
+                Created tools and extensible systems allowing players and creators to load and experience custom-built community maps within the game.
+              </p>
+            </div>
+            <div class="project-links">
+              <a class="project-link-btn primary-link" href="https://www.nexusmods.com/gettowork/mods/13" target="_blank" rel="noopener">Nexus Mods ↗</a>
+            </div>
+          </article>
+
+          <!-- 8. Get To Work Health -->
+          <article class="project-card anim-snap" style="--stagger: 8;" data-category="mod">
+            <div class="project-top">
+              <div class="project-meta">
+                <div class="project-meta-left">
+                  <span class="project-index">#08</span>
+                  <span class="project-badge badge-mod">Mod &bull; Mechanics</span>
+                </div>
+                <span class="project-year">2024</span>
+              </div>
+              <h2 class="project-title">Get To Work Health</h2>
+              <p class="project-desc">
+                Developed a gameplay modification introducing a custom player health system, damage states, and additional mechanics to enhance core gameplay.
+              </p>
+            </div>
+            <div class="project-links">
+              <a class="project-link-btn primary-link" href="https://www.nexusmods.com/gettowork/mods/7" target="_blank" rel="noopener">Nexus Mods ↗</a>
+            </div>
+          </article>
+
+          <!-- 9. LocoMotion -->
+          <article class="project-card anim-snap" style="--stagger: 8;" data-category="game">
+            <div class="project-top">
+              <div class="project-meta">
+                <div class="project-meta-left">
+                  <span class="project-index">#09</span>
+                  <span class="project-badge badge-game">Video Game &bull; Steam</span>
+                </div>
+                <span class="project-year">2023</span>
+              </div>
+              <h2 class="project-title">LocoMotion</h2>
+              <p class="project-desc">
+                Designed, developed, and self-published an independent video game on Steam. Handled end-to-end game programming, level design, release publishing, and post-release support.
+              </p>
+            </div>
+            <div class="project-links">
+              <a class="project-link-btn primary-link" href="https://store.steampowered.com/app/2123510/LocoMotion/" target="_blank" rel="noopener">Steam Page ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE: ABOUT
+         ══════════════════════════════════════════ -->
+    <section class="page" id="page-about" aria-label="About">
+      <div class="page-wrap">
+        <div class="split-layout">
+          <aside class="split-aside">
+            <div>
+              <div class="page-eyebrow anim-snap" style="--stagger: 0;">
+                <span class="eyebrow-rule anim-rule" aria-hidden="true"></span>
+                <span class="decode-text" data-text="Background &amp; Skills">Background &amp; Skills</span>
+              </div>
+              <h1 class="page-heading anim-clip" style="--stagger: 1;">About <span>Laym</span></h1>
+              <p class="page-lead anim-snap" style="--stagger: 2;">
+                Game programmer, technical problem-solver, and indie developer with a strong blend of software engineering and creative disciplines.
+              </p>
+            </div>
+
+            <a class="studio-card anim-snap" style="--stagger: 3;" href="https://nanopaw-studios.github.io" target="_blank" rel="noopener">
+              <div class="sc-head">
+                <span class="sc-title">NanoPaw Studios</span>
+                <span class="sc-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="sc-desc">
+                Collaborating alongside an indie collective on distinctive multiplayer titles and experimental interactive projects, including the upcoming game <em>CUBE</em>.
+              </p>
+            </a>
+          </aside>
+
+          <div class="split-main">
+            <div class="about-story anim-snap" style="--stagger: 2;">
+              <div class="file-tab-bar">
+                <span class="file-tab-name">README.md</span>
+                <span class="file-tab-meta">UTF-8</span>
+              </div>
+              <div class="about-story-body">
+                <p>
+                  My interest in gaming and curiosity about how games are crafted from the ground up led me to discover a passion for game development. Over the years, that curiosity evolved into designing, programming, and self-publishing independent games on platforms like Steam, as well as authoring complex multiplayer modifications that introduce new networking layers and mechanics to existing titles.
+                </p>
+                <p>
+                  I genuinely enjoy learning about technology and software development, regularly exploring new programming languages, game engines, and developer tooling to sharpen my skills. Beyond game programming, I have a keen interest in computer hardware, Linux operating systems, self-hosted services, and emerging software technologies.
+                </p>
+                <p>
+                  In addition to software engineering, I actively participate in creative disciplines including level design, 3D modelling, environmental storytelling, graphic design, and music production. Combining technical rigor with artistic intuition is what drives my personal projects and team collaborations.
+                </p>
+              </div>
+            </div>
+
+            <h2 class="section-subtitle anim-snap" style="--stagger: 3;">Areas of Focus &amp; Experience</h2>
+            <div class="skills-grid">
+              <article class="skill-card anim-snap" style="--stagger: 4;">
+                <span class="skill-index">01 // GAMEPLAY</span>
+                <h3>Game Programming &amp; Architecture</h3>
+                <p>
+                  Designing and coding responsive gameplay systems, state machines, physics interactions, and player controls in Unity (C#). Experienced with VR interactions and independent release pipelines.
+                </p>
+              </article>
+
+              <article class="skill-card anim-snap" style="--stagger: 5;">
+                <span class="skill-index">02 // NETCODE</span>
+                <h3>Multiplayer &amp; Networking</h3>
+                <p>
+                  Architecting networked multiplayer solutions, state synchronization, client-server logic, and reverse-engineering existing games to bring cooperative multiplayer experiences to life.
+                </p>
+              </article>
+
+              <article class="skill-card anim-snap" style="--stagger: 6;">
+                <span class="skill-index">03 // TECH_ART</span>
+                <h3>Creative &amp; Technical Art</h3>
+                <p>
+                  Crafting procedural world generation systems, custom shaders, 3D assets, atmospheric lighting, level design, and original audio to build coherent, immersive environments.
+                </p>
+              </article>
+
+              <article class="skill-card anim-snap" style="--stagger: 7;">
+                <span class="skill-index">04 // TOOLING</span>
+                <h3>Systems &amp; Tooling</h3>
+                <p>
+                  Building custom editor extensions, level loader tools, and workflow automation. Comfortable in Linux environments, self-hosted server infrastructure, and version control.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PAGE: CONTACT
+         ══════════════════════════════════════════ -->
+    <section class="page" id="page-contact" aria-label="Contact">
+      <div class="page-wrap">
+        <div class="split-layout">
+          <aside class="split-aside">
+            <div>
+              <div class="page-eyebrow anim-snap" style="--stagger: 0;">
+                <span class="eyebrow-rule anim-rule" aria-hidden="true"></span>
+                <span class="decode-text" data-text="Connect &amp; Collaborate">Connect &amp; Collaborate</span>
+              </div>
+              <h1 class="page-heading anim-clip" style="--stagger: 1;">Get in <span>Touch</span></h1>
+              <p class="page-lead anim-snap" style="--stagger: 2;">
+                Whether you want to discuss game development, collaborate on a project, or just say hello, feel free to reach out.
+              </p>
+            </div>
+
+            <div class="contact-note anim-snap" style="--stagger: 3;">
+              For <strong>project collaborations, freelance inquiries, or publishing discussions</strong>, email is the fastest way to connect. For casual conversation and dev discussions, join the Discord server.
+            </div>
+          </aside>
+
+          <div class="split-main">
+            <div class="contact-list">
+              <a class="contact-item anim-snap" style="--stagger: 2;" href="https://github.com/LaymGlitched" target="_blank" rel="noopener">
+                <div class="ci-info">
+                  <div class="ci-label"><span class="ci-proto">git://</span> GitHub</div>
+                  <div class="ci-val">github.com/LaymGlitched</div>
+                </div>
+                <span class="ci-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <a class="contact-item anim-snap" style="--stagger: 3;" href="https://youtube.com/@laym.glitched" target="_blank" rel="noopener">
+                <div class="ci-info">
+                  <div class="ci-label"><span class="ci-proto">yt://</span> YouTube</div>
+                  <div class="ci-val">@laym.glitched</div>
+                </div>
+                <span class="ci-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <a class="contact-item anim-snap" style="--stagger: 4;" href="https://discord.gg/cwxtSgdSSp" target="_blank" rel="noopener">
+                <div class="ci-info">
+                  <div class="ci-label"><span class="ci-proto">dc://</span> Discord Community</div>
+                  <div class="ci-val">discord.gg/cwxtSgdSSp</div>
+                </div>
+                <span class="ci-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <div class="contact-item-row anim-snap" style="--stagger: 5;">
+                <a class="contact-row-link" href="mailto:dylan101day@gmail.com">
+                  <div class="ci-info">
+                    <div class="ci-label"><span class="ci-proto">mailto:</span> Business Inquiries</div>
+                    <div class="ci-val">dylan101day@gmail.com</div>
+                  </div>
+                  <span class="ci-arrow" aria-hidden="true">→</span>
+                </a>
+                <button type="button" class="copy-btn" onclick="copyEmail('dylan101day@gmail.com', this)" aria-label="Copy dylan101day@gmail.com">Copy</button>
+              </div>
+
+              <div class="contact-item-row anim-snap" style="--stagger: 6;">
+                <a class="contact-row-link" href="mailto:laymwasglitched@gmail.com">
+                  <div class="ci-info">
+                    <div class="ci-label"><span class="ci-proto">mailto:</span> Direct Email</div>
+                    <div class="ci-val">laymwasglitched@gmail.com</div>
+                  </div>
+                  <span class="ci-arrow" aria-hidden="true">→</span>
+                </a>
+                <button type="button" class="copy-btn" onclick="copyEmail('laymwasglitched@gmail.com', this)" aria-label="Copy laymwasglitched@gmail.com">Copy</button>
+              </div>
+
+              <a class="contact-item anim-snap" style="--stagger: 7;" href="https://nanopaw-studios.github.io" target="_blank" rel="noopener">
+                <div class="ci-info">
+                  <div class="ci-label"><span class="ci-proto">https://</span> Studio Website</div>
+                  <div class="ci-val">nanopaw-studios.github.io</div>
+                </div>
+                <span class="ci-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ══════════════════════════════════════════
-       PAGE: PROJECTS
-       ══════════════════════════════════════════ -->
-  <main class="page" id="page-projects">
-    <div class="page-wrap">
-      <div class="page-eyebrow">Portfolio &amp; Showcase</div>
-      <h1 class="page-heading">Featured <span>Projects</span></h1>
-      <p class="page-lead">
-        A collection of independent games, virtual reality experiments, multiplayer modifications, and custom engine tooling I have designed and engineered.
-      </p>
-
-      <!-- Prominent GitHub Link Banner -->
-      <a class="github-banner" href="https://github.com/LaymGlitched" target="_blank" rel="noopener">
-        <div class="gh-info">
-          <div class="gh-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="gh-title">github.com/LaymGlitched</div>
-            <div class="gh-desc">Explore open-source repositories, mods, game experiments, and developer tooling.</div>
-          </div>
-        </div>
-        <div class="gh-action">
-          View GitHub Profile ↗
-        </div>
-      </a>
-
-      <!-- Category Filter Tabs -->
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterProjects('all')">All Projects (10)</button>
-        <button class="filter-btn" onclick="filterProjects('game')">Video Games (5)</button>
-        <button class="filter-btn" onclick="filterProjects('mod')">Mods &amp; Netcode (5)</button>
-        <button class="filter-btn" onclick="filterProjects('dev')">In Development (2)</button>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 <span class="ft-brand">LaymGlitched</span> — Dylan Day</span>
+      <span class="footer-hint">Press 1–4 to navigate</span>
+      <div class="footer-links">
+        <a href="https://github.com/LaymGlitched" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://nanopaw-studios.github.io" target="_blank" rel="noopener">NanoPaw Studios ↗</a>
       </div>
-
-      <!-- Projects Grid (10 Projects) -->
-      <div class="projects-grid" id="projects-container">
-
-        <!-- 1. CUBE -->
-        <div class="project-card" data-category="game dev">
-          <div class="project-top">
-            <div class="project-meta">
-              <span class="project-badge badge-dev">In Development</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3 class="project-title">CUBE</h3>
-            <p class="project-desc">
-              Currently developing a physics-based asymmetrical online multiplayer game, focusing on gameplay systems, multiplayer networking, physics simulation, and project management.
-            </p>
-          </div>
-          <div class="project-links">
-            <a class="project-link-btn primary-link" href="https://nanopaw-studios.github.io/projects.html#cube" target="_blank" rel="noopener">Learn More (NanoPaw) ↗</a>
-          </div>
-        </div>
-
-        <!-- 2. Reiteki -->
-        <div class="project-card" data-category="game dev">
-          <div class="project-top">
-            <div class="project-meta">
-              <span class="project-badge badge-dev">In Development</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3 class="project-title">Reiteki</h3>
-            <p class="project-desc">
-              Currently developing an original stylised fantasy game, focusing on custom gameplay systems, editor tooling, procedural world generation, custom shaders, and performance optimisation using Unity and C#.
-            </p>
-          </div>
-          <div class="project-links">
-            <span class="project-link-btn">Unity &bull; C# &bull; Shaders</span>
-          </div>
-        </div>
-
-        <!-- 3. Get To Work Reworked Multiplayer -->
-        <div class="project-card" data-category="mod">
-          <div class="project-top">
-            <div class="project-meta">
-              <span class="project-badge badge-mod">Mod &bull; Remaster</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3 class="project-title">Get To Work Reworked Multiplayer</h3>
-            <p class="project-desc">
-              Co-developed a complete remaster of the original multiplayer mod with improved networking, additional features, and expanded gameplay functionality.
-            </p>
-          </div>
-          <div class="project-links">
-            <a class="project-link-btn primary-link" href="https://www.nexusmods.com/gettowork/mods/16" target="_blank" rel="noopener">Nexus Mods ↗</a>
-            <a class="project-link-btn" href="https://github.com/Nanopaw-Studios/G2WMPREFRESHED" target="_blank" rel="noopener">Source Code ↗</a>
-          </div>
-        </div>
-
-        <!-- 4. Get To Work Multiplayer -->
-        <div class="project-card" data-category="mod">
-          <div class="project-top">
-            <div class="project-meta">
-              <span class="project-badge badge-mod">Mod &bull; Multiplayer</span>
-              <span class="project-year">2025</span>
-            </div>
-            <h3 class="project-title">Get To Work Multiplayer</h3>
-            <p class="project-desc">
-              Co-developed a multiplayer modification for Get To Work, implementing networking features, synchronization systems, and cooperative multiplayer gameplay.
-            </p>
-          </div>
-          <div class="project-links">
-            <a class="project-link-btn primary-link" href="https://www.nexusmods.com/gettowork/mods/6" target="_blank" rel="noopener">Nexus Mods ↗</a>
-            <a class="project-link-btn" href="https://github.com/Nanopaw-Studios/Get-To-Multiplayer" target="_blank" rel="noopener">Source Code ↗</a>
-          </div>
-        </div>
-
-        <!-- 5. The Expedition -->
-        <div class="project-card" data-category="game">
-          <div class="project-top">
-            <div class="project-meta">
-              <span class="project-badge badge-game">Video Game</span>
-              <span class="project-year">2024</span>
-            </div>
-            <h3 class="project-title">The Expedition</h3>
-            <p class="project-desc">
-              Created a story-driven horror game featuring multiple endings, atmospheric environmental storytelling, and custom gameplay mechanics.
-            </p>
-          </div>
-          <div class="project-links">
-            <a class="project-link-btn primary-link" href="https://store.steampowered.com/app/3621410/The_Expedition/" target="_blank" rel="noopener">Steam Page ↗</a>
-          </div>
-        </div>
-
-        <!-- 6. Firewatch Multiplayer -->
-        <div class="project-card" data-category="mod">
-          <div class="project-top">
-            <div class="project-meta">
-              <span class="project-badge badge-mod">Mod &bull; Co-op</span>
-              <span class="project-year">2024</span>
-            </div>
-            <h3 class="project-title">Firewatch Multiplayer</h3>
-            <p class="project-desc">
-              Co-developed a multiplayer modification for Firewatch, implementing custom networking systems and seamless cooperative gameplay functionality.
-            </p>
-          </div>
-          <div class="project-links">
-            <a class="project-link-btn primary-link" href="https://www.nexusmods.com/firewatch/mods/4" target="_blank" rel="noopener">Nexus Mods ↗</a>
-          </div>
-        </div>
-
-        <!-- 7. Silverback -->
-        <div class="project-card" data-category="game">
-          <div class="project-top">
-            <div class="project-meta">
-              <span class="project-badge badge-game">VR Game</span>
-              <span class="project-year">2024</span>
-            </div>
-            <h3 class="project-title">Silverback</h3>
-            <p class="project-desc">
-              Developed a virtual reality game, gaining extensive experience with VR interaction systems, spatial player controls, and immersive gameplay design.
-            </p>
-          </div>
-          <div class="project-links">
-            <span class="project-link-btn">Virtual Reality &bull; Unity</span>
-          </div>
-        </div>
-
-        <!-- 8. Get To Work Custom Maps -->
-        <div class="project-card" data-category="mod">
-          <div class="project-top">
-            <div class="project-meta">
-              <span class="project-badge badge-mod">Mod &bull; Tooling</span>
-              <span class="project-year">2024</span>
-            </div>
-            <h3 class="project-title">Get To Work Custom Maps</h3>
-            <p class="project-desc">
-              Created tools and extensible systems allowing players and creators to load and experience custom-built community maps within the game.
-            </p>
-          </div>
-          <div class="project-links">
-            <a class="project-link-btn primary-link" href="https://www.nexusmods.com/gettowork/mods/13" target="_blank" rel="noopener">Nexus Mods ↗</a>
-          </div>
-        </div>
-
-        <!-- 9. Get To Work Health -->
-        <div class="project-card" data-category="mod">
-          <div class="project-top">
-            <div class="project-meta">
-              <span class="project-badge badge-mod">Mod &bull; Mechanics</span>
-              <span class="project-year">2024</span>
-            </div>
-            <h3 class="project-title">Get To Work Health</h3>
-            <p class="project-desc">
-              Developed a gameplay modification introducing a custom player health system, damage states, and additional mechanics to enhance core gameplay.
-            </p>
-          </div>
-          <div class="project-links">
-            <a class="project-link-btn primary-link" href="https://www.nexusmods.com/gettowork/mods/7" target="_blank" rel="noopener">Nexus Mods ↗</a>
-          </div>
-        </div>
-
-        <!-- 10. LocoMotion -->
-        <div class="project-card" data-category="game">
-          <div class="project-top">
-            <div class="project-meta">
-              <span class="project-badge badge-game">Video Game &bull; Steam</span>
-              <span class="project-year">2023</span>
-            </div>
-            <h3 class="project-title">LocoMotion</h3>
-            <p class="project-desc">
-              Designed, developed, and self-published an independent video game on Steam. Handled end-to-end game programming, level design, release publishing, and post-release support.
-            </p>
-          </div>
-          <div class="project-links">
-            <a class="project-link-btn primary-link" href="https://store.steampowered.com/app/2123510/LocoMotion/" target="_blank" rel="noopener">Steam Page ↗</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </main>
-
-  <!-- ══════════════════════════════════════════
-       PAGE: ABOUT
-       ══════════════════════════════════════════ -->
-  <main class="page" id="page-about">
-    <div class="page-wrap">
-      <div class="page-eyebrow">Background &amp; Skills</div>
-      <h1 class="page-heading">About <span>Laym</span></h1>
-      <p class="page-lead">
-        Game programmer, technical problem-solver, and indie developer with a strong blend of software engineering and creative disciplines.
-      </p>
-
-      <!-- Narrative Bio (Natural, grounded in CV experience) -->
-      <div class="about-story">
-        <p>
-          My interest in gaming and curiosity about how games are crafted from the ground up led me to discover a passion for game development. Over the years, that curiosity evolved into designing, programming, and self-publishing independent games on platforms like Steam, as well as authoring complex multiplayer modifications that introduce new networking layers and mechanics to existing titles.
-        </p>
-        <p>
-          I genuinely enjoy learning about technology and software development, regularly exploring new programming languages, game engines, and developer tooling to sharpen my skills. Beyond game programming, I have a keen interest in computer hardware, Linux operating systems, self-hosted services, and emerging software technologies.
-        </p>
-        <p>
-          In addition to software engineering, I actively participate in creative disciplines including level design, 3D modelling, environmental storytelling, graphic design, and music production. Combining technical rigor with artistic intuition is what drives my personal projects and team collaborations.
-        </p>
-      </div>
-
-      <!-- Core Disciplines & Skills (No tacky 01-04 labels) -->
-      <h2 class="section-subtitle">Areas of Focus &amp; Experience</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-icon">🎮</div>
-          <h3>Game Programming &amp; Architecture</h3>
-          <p>
-            Designing and coding responsive gameplay systems, state machines, physics interactions, and player controls in Unity (C#). Experienced with VR interactions and independent release pipelines.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">🌐</div>
-          <h3>Multiplayer &amp; Networking</h3>
-          <p>
-            Architecting networked multiplayer solutions, state synchronization, client-server logic, and reverse-engineering existing games to bring cooperative multiplayer experiences to life.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">🎨</div>
-          <h3>Creative &amp; Technical Art</h3>
-          <p>
-            Crafting procedural world generation systems, custom shaders, 3D assets, atmospheric lighting, level design, and original audio to build coherent, immersive environments.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">⚙️</div>
-          <h3>Systems &amp; Tooling</h3>
-          <p>
-            Building custom editor extensions, level loader tools, and workflow automation. Comfortable in Linux environments, self-hosted server infrastructure, and version control.
-          </p>
-        </div>
-      </div>
-
-      <!-- Studio Affiliation -->
-      <a class="studio-card" href="https://nanopaw-studios.github.io" target="_blank" rel="noopener">
-        <div>
-          <div class="sc-title">NanoPaw Studios ↗</div>
-          <div class="sc-desc">
-            Collaborating alongside an indie collective on distinctive multiplayer titles and experimental interactive projects, including the upcoming game <em>CUBE</em>.
-          </div>
-        </div>
-        <div class="sc-arrow">→</div>
-      </a>
-    </div>
-  </main>
-
-  <!-- ══════════════════════════════════════════
-       PAGE: CONTACT
-       ══════════════════════════════════════════ -->
-  <main class="page" id="page-contact">
-    <div class="contact-wrap">
-      <div class="page-eyebrow">Connect &amp; Collaborate</div>
-      <h1 class="page-heading">Get in <span>Touch</span></h1>
-      <p class="page-lead">
-        Whether you want to discuss game development, collaborate on a project, or just say hello, feel free to reach out.
-      </p>
-
-      <div class="contact-list">
-        <a class="contact-item" href="https://github.com/LaymGlitched" target="_blank" rel="noopener">
-          <div class="ci-marker gh"></div>
-          <div class="ci-info">
-            <div class="ci-label">GitHub</div>
-            <div class="ci-val">github.com/LaymGlitched</div>
-          </div>
-          <div class="ci-arrow">→</div>
-        </a>
-
-        <a class="contact-item" href="https://youtube.com/@laym.glitched" target="_blank" rel="noopener">
-          <div class="ci-marker yt"></div>
-          <div class="ci-info">
-            <div class="ci-label">YouTube</div>
-            <div class="ci-val">@laym.glitched</div>
-          </div>
-          <div class="ci-arrow">→</div>
-        </a>
-
-        <a class="contact-item" href="https://discord.gg/cwxtSgdSSp" target="_blank" rel="noopener">
-          <div class="ci-marker dc"></div>
-          <div class="ci-info">
-            <div class="ci-label">Discord Community</div>
-            <div class="ci-val">discord.gg/cwxtSgdSSp</div>
-          </div>
-          <div class="ci-arrow">→</div>
-        </a>
-
-        <a class="contact-item" href="mailto:dylan101day@gmail.com">
-          <div class="ci-marker em"></div>
-          <div class="ci-info">
-            <div class="ci-label">Business Inquiries</div>
-            <div class="ci-val">dylan101day@gmail.com</div>
-          </div>
-          <div class="ci-arrow">→</div>
-        </a>
-
-        <a class="contact-item" href="mailto:laymwasglitched@gmail.com">
-          <div class="ci-marker em"></div>
-          <div class="ci-info">
-            <div class="ci-label">Direct Email</div>
-            <div class="ci-val">laymwasglitched@gmail.com</div>
-          </div>
-          <div class="ci-arrow">→</div>
-        </a>
-
-        <a class="contact-item" href="https://nanopaw-studios.github.io" target="_blank" rel="noopener">
-          <div class="ci-marker ws"></div>
-          <div class="ci-info">
-            <div class="ci-label">Studio Website</div>
-            <div class="ci-val">nanopaw-studios.github.io</div>
-          </div>
-          <div class="ci-arrow">→</div>
-        </a>
-      </div>
-
-      <div class="contact-note">
-        For <strong>project collaborations, freelance inquiries, or publishing discussions</strong>, email is the fastest way to connect.<br />
-        For casual conversation and dev discussions, join the Discord server.
-      </div>
-    </div>
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <span>© 2026 <span class="ft-brand">LaymGlitched</span> — Dylan Day</span>
-    <div>
-      <a href="https://github.com/LaymGlitched" target="_blank" rel="noopener" style="margin-right: 1.2rem;">GitHub ↗</a>
-      <a href="https://nanopaw-studios.github.io" target="_blank" rel="noopener">NanoPaw Studios ↗</a>
     </div>
   </footer>
 
-  <!-- ROUTING & INTERACTIVITY SCRIPT -->
   <script>
-    // Navigation router supporting both button clicks and direct URL hashes (#home, #projects, etc.)
-    function navigateTo(pageId, pushState = true) {
-      const validPages = ['home', 'projects', 'about', 'contact'];
-      if (!validPages.includes(pageId)) pageId = 'home';
+    const VALID_PAGES = ['home', 'projects', 'about', 'contact'];
+    const DECODE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_';
 
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    function triggerRouteBar() {
+      const bar = document.getElementById('route-bar');
+      if (!bar) return;
+      bar.classList.remove('is-sweeping');
+      void bar.offsetWidth;
+      bar.classList.add('is-sweeping');
+    }
+
+    function decodeEyebrow(pageEl) {
+      if (!pageEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const els = pageEl.querySelectorAll('.decode-text');
+      els.forEach((el) => {
+        const finalText = el.dataset.text || el.textContent;
+        if (el._decodeFrame) cancelAnimationFrame(el._decodeFrame);
+        const duration = 180;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const locked = Math.floor(progress * finalText.length);
+          let out = '';
+          for (let i = 0; i < finalText.length; i += 1) {
+            const ch = finalText[i];
+            if (i < locked || ch === ' ' || ch === '&') {
+              out += ch;
+            } else {
+              out += DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)];
+            }
+          }
+          el.textContent = out;
+          if (progress < 1) {
+            el._decodeFrame = requestAnimationFrame(step);
+          } else {
+            el.textContent = finalText;
+            el._decodeFrame = null;
+          }
+        }
+        el._decodeFrame = requestAnimationFrame(step);
+      });
+    }
+
+    function navigateTo(pageId, pushState = true) {
+      if (!VALID_PAGES.includes(pageId)) pageId = 'home';
 
       const targetPage = document.getElementById('page-' + pageId);
       const targetNav = document.getElementById('nav-' + pageId);
 
-      if (targetPage) targetPage.classList.add('active');
-      if (targetNav) targetNav.classList.add('active');
+      if (targetPage && targetPage.classList.contains('active')) {
+        if (pushState && window.location.hash !== '#' + pageId) {
+          history.pushState(null, '', '#' + pageId);
+        }
+        return;
+      }
+
+      document.querySelectorAll('.page').forEach((page) => {
+        page.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-links a').forEach((link) => {
+        link.classList.remove('active');
+      });
+
+      if (targetPage) {
+        if (pageId === 'projects') {
+          targetPage.querySelectorAll('.project-card').forEach((card) => {
+            card.classList.remove('is-filtering');
+            card.classList.add('anim-snap');
+          });
+        }
+        void targetPage.offsetWidth;
+        targetPage.classList.add('active');
+        decodeEyebrow(targetPage);
+      }
+      if (targetNav) {
+        targetNav.classList.add('active');
+      }
+
+      triggerRouteBar();
 
       if (pushState && window.location.hash !== '#' + pageId) {
         history.pushState(null, '', '#' + pageId);
@@ -1316,36 +620,109 @@
       window.scrollTo(0, 0);
     }
 
-    // Handle back/forward and initial page loads from hash
+    let isFirstRoute = true;
+
     function handleHashRoute() {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (['home', 'projects', 'about', 'contact'].includes(hash)) {
-        navigateTo(hash, false);
-      } else {
-        navigateTo('home', false);
+      const pageId = VALID_PAGES.includes(hash) ? hash : 'home';
+      if (isFirstRoute) {
+        isFirstRoute = false;
+        const activePage = document.getElementById('page-' + pageId);
+        if (activePage && activePage.classList.contains('active')) {
+          decodeEyebrow(activePage);
+          triggerRouteBar();
+          return;
+        }
       }
+      navigateTo(pageId, false);
     }
+
+    document.querySelectorAll('[data-route]').forEach((el) => {
+      el.addEventListener('click', (event) => {
+        event.preventDefault();
+        navigateTo(el.getAttribute('data-route'), true);
+      });
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const tag = event.target && event.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (event.target && event.target.isContentEditable)) {
+        return;
+      }
+      const idx = Number(event.key) - 1;
+      if (idx >= 0 && idx < VALID_PAGES.length && event.key >= '1' && event.key <= '4') {
+        navigateTo(VALID_PAGES[idx], true);
+      }
+    });
 
     window.addEventListener('hashchange', handleHashRoute);
     window.addEventListener('DOMContentLoaded', handleHashRoute);
 
-    // Filter projects by category
-    function filterProjects(category) {
-      const buttons = document.querySelectorAll('.filter-btn');
-      buttons.forEach(btn => btn.classList.remove('active'));
-      if (event && event.target) {
-        event.target.classList.add('active');
+    function filterProjects(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.classList.remove('active');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active');
       }
 
       const cards = document.querySelectorAll('.project-card');
-      cards.forEach(card => {
+      let visibleIndex = 0;
+
+      cards.forEach((card) => {
         const cats = card.getAttribute('data-category') || '';
-        if (category === 'all' || cats.includes(category)) {
+        const shouldShow = category === 'all' || cats.split(' ').includes(category);
+
+        card.classList.remove('is-filtering', 'anim-snap');
+        if (shouldShow) {
           card.style.display = 'flex';
+          card.style.setProperty('--filter-idx', String(Math.min(visibleIndex, 6)));
+          void card.offsetWidth;
+          card.classList.add('is-filtering');
+          visibleIndex += 1;
         } else {
           card.style.display = 'none';
         }
       });
+    }
+
+    function copyEmail(email, btnEl) {
+      const applyCopiedState = () => {
+        if (!btnEl) return;
+        if (btnEl._copyTimer) clearTimeout(btnEl._copyTimer);
+        btnEl.textContent = 'Copied';
+        btnEl.classList.add('is-copied');
+        btnEl._copyTimer = setTimeout(() => {
+          btnEl.textContent = 'Copy';
+          btnEl.classList.remove('is-copied');
+        }, 1500);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(applyCopiedState).catch(() => {
+          fallbackCopy(email);
+          applyCopiedState();
+        });
+      } else {
+        fallbackCopy(email);
+        applyCopiedState();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(textarea);
+      }
     }
   </script>
 </body>
